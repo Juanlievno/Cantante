@@ -1,0 +1,70 @@
+{
+  "assets": [
+    {
+      "id": "base.default",
+      "label": "BASE DEFAULT",
+      "category": "bases",
+      "path": "library/bases/base.default.png"
+    },
+    {
+      "id": "mouths.mouthalone",
+      "label": "MouthAlone",
+      "category": "mouths",
+      "path": "library/mouths/mouths.mouthalone.png"
+    },
+    {
+      "id": "mouths.mouthopen",
+      "label": "MouthOpen",
+      "category": "mouths",
+      "path": "library/mouths/mouths.mouthopen.png"
+    },
+    {
+      "id": "mouths.7942de02e191",
+      "label": "MouthTeeth",
+      "category": "mouths",
+      "path": "library/mouths/mouths.7942de02e191.png"
+    },
+    {
+      "id": "eyes.e41de0fcf6f7",
+      "label": "EyesClosed1",
+      "category": "eyes",
+      "path": "library/eyes/eyes.e41de0fcf6f7.png"
+    },
+    {
+      "id": "eyes.6daea187567f",
+      "label": "EyesLeft",
+      "category": "eyes",
+      "path": "library/eyes/eyes.6daea187567f.png"
+    },
+    {
+      "id": "eyes.71e6f2f7fe31",
+      "label": "EyesMid",
+      "category": "eyes",
+      "path": "library/eyes/eyes.71e6f2f7fe31.png"
+    },
+    {
+      "id": "eyes.fd1120d7ae8e",
+      "label": "EyesRight",
+      "category": "eyes",
+      "path": "library/eyes/eyes.fd1120d7ae8e.png"
+    },
+    {
+      "id": "mouths.994cacafad3e",
+      "label": "MouthOpenLaugh",
+      "category": "mouths",
+      "path": "library/mouths/mouths.994cacafad3e.png"
+    },
+    {
+      "id": "mouths.eb748c47c98a",
+      "label": "MouthOpenSing",
+      "category": "mouths",
+      "path": "library/mouths/mouths.eb748c47c98a.png"
+    },
+    {
+      "id": "mouths.6ba7efb9eb29",
+      "label": "MouthClosedEnjoy",
+      "category": "mouths",
+      "path": "library/mouths/mouths.6ba7efb9eb29.png"
+    }
+  ]
+}

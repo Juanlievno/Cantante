@@ -1,0 +1,99 @@
+{
+  "id": "cantante",
+  "name": "CANTANTE",
+  "base_asset": "base.default",
+  "background_asset": null,
+  "eyes": {
+    "closed": "eyes.e41de0fcf6f7",
+    "left": "eyes.6daea187567f",
+    "right": "eyes.fd1120d7ae8e",
+    "center": "eyes.71e6f2f7fe31"
+  },
+  "mouths": {
+    "base": "mouths.7942de02e191",
+    "open": "mouths.mouthopen",
+    "closed": "mouths.mouthalone"
+  },
+  "show_levels": [
+    "closed"
+  ],
+  "states": {
+    "Laugh": {
+      "id": "Laugh",
+      "label": "Laugh",
+      "eyes_asset": "eyes.71e6f2f7fe31",
+      "mouth_asset": "mouths.mouthalone",
+      "mouth_mode": "audio",
+      "blink": true,
+      "base_asset": "base.default",
+      "background_asset": null,
+      "eyes": {
+        "closed": "eyes.e41de0fcf6f7",
+        "left": "eyes.6daea187567f",
+        "right": "eyes.fd1120d7ae8e",
+        "center": "eyes.71e6f2f7fe31"
+      },
+      "mouths": {
+        "base": "mouths.7942de02e191",
+        "open": "mouths.mouthopen",
+        "closed": "mouths.6ba7efb9eb29"
+      },
+      "eyes_mode": "auto",
+      "mouth_levels": [
+        {
+          "min": 0.0,
+          "asset": "mouths.6ba7efb9eb29",
+          "midi_note": 77,
+          "midi_channel": 0
+        },
+        {
+          "min": 0.19,
+          "asset": "mouths.mouthopen",
+          "midi_note": 78,
+          "midi_channel": 0
+        }
+      ]
+    },
+    "SHOW": {
+      "id": "SHOW",
+      "label": "SHOW",
+      "eyes_asset": "eyes.71e6f2f7fe31",
+      "mouth_asset": "mouths.mouthalone",
+      "mouth_mode": "audio",
+      "blink": true,
+      "base_asset": "base.default",
+      "background_asset": null,
+      "eyes": {
+        "closed": "eyes.e41de0fcf6f7",
+        "left": "eyes.6daea187567f",
+        "right": "eyes.fd1120d7ae8e",
+        "center": "eyes.71e6f2f7fe31"
+      },
+      "mouths": {
+        "base": "mouths.7942de02e191",
+        "open": "mouths.mouthopen",
+        "closed": "mouths.6ba7efb9eb29"
+      },
+      "eyes_mode": "auto",
+      "mouth_levels": [
+        {
+          "min": 0.0,
+          "asset": "mouths.mouthalone"
+        },
+        {
+          "min": 0.15,
+          "asset": "mouths.994cacafad3e"
+        },
+        {
+          "min": 0.39,
+          "asset": "mouths.mouthopen"
+        },
+        {
+          "min": 0.6,
+          "asset": "mouths.eb748c47c98a"
+        }
+      ]
+    }
+  },
+  "default_state": null
+}

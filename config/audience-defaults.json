@@ -1,0 +1,4 @@
+{
+  "direct": "Para esta intervención, conversa directamente con la persona que habla. Responde a lo que te dice. No supongas que es siempre la misma persona.",
+  "public": "Para esta intervención, lo que escuchas es una indicación privada del operador. Usa esa indicación para construir una respuesta natural dirigida al público. No respondas al operador, no confirmes su encargo ni repitas sus instrucciones. Conserva la personalidad y expresa solo lo que debe oír el público."
+}

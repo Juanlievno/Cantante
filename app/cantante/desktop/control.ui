@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+ <class>CantanteControl</class>
+ <widget class="QMainWindow" name="CantanteControl">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1180</width><height>800</height></rect></property>
+  <property name="windowTitle"><string>Cantante 0.4.8 · Control</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing"><number>12</number></property>
+    <property name="leftMargin"><number>20</number></property><property name="topMargin"><number>18</number></property><property name="rightMargin"><number>20</number></property><property name="bottomMargin"><number>16</number></property>
+    <item><layout class="QHBoxLayout" name="header">
+     <item><widget class="QLabel" name="titleLabel"><property name="text"><string>CANTANTE / 0.4.8</string></property></widget></item>
+     <item><spacer name="headerSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="stageButton"><property name="text"><string>Abrir escenario</string></property></widget></item>
+     <item><widget class="QPushButton" name="fullScreenButton"><property name="text"><string>Pantalla completa</string></property></widget></item>
+    </layout></item>
+    <item><layout class="QHBoxLayout" name="bodyLayout" stretch="3,2">
+     <item><widget class="QTabWidget" name="tabs">
+      <widget class="QWidget" name="characterTab"><attribute name="title"><string>Biblioteca</string></attribute>
+       <layout class="QVBoxLayout" name="characterLayout">
+        <item><widget class="QLabel" name="assetsHint"><property name="text"><string>Imágenes y estados globales para Conversación y SHOW. Importa bocas y configura sus rangos en Nuevo estado.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+        <item><layout class="QHBoxLayout" name="filterLayout">
+         <item><widget class="QComboBox" name="categoryCombo" /></item>
+         <item><widget class="QLineEdit" name="searchEdit"><property name="placeholderText"><string>Buscar imagen…</string></property><property name="clearButtonEnabled"><bool>true</bool></property></widget></item>
+        </layout></item>
+        <item><widget class="QListWidget" name="assetList"><property name="iconSize"><size><width>96</width><height>54</height></size></property><property name="spacing"><number>5</number></property><property name="viewMode"><enum>QListView::IconMode</enum></property><property name="resizeMode"><enum>QListView::Adjust</enum></property><property name="movement"><enum>QListView::Static</enum></property><property name="wordWrap"><bool>true</bool></property><property name="gridSize"><size><width>142</width><height>94</height></size></property></widget></item>
+        <item><layout class="QHBoxLayout" name="assetActions">
+         <item><widget class="QPushButton" name="importButton"><property name="text"><string>Importar PNG…</string></property></widget></item>
+         <item><widget class="QPushButton" name="deleteButton"><property name="text"><string>Eliminar imagen…</string></property></widget></item>
+        </layout></item>
+        <item><widget class="QGroupBox" name="assignmentGroup"><property name="title"><string>Asignar al personaje</string></property><layout class="QVBoxLayout" name="assignmentLayout">
+         <item><layout class="QHBoxLayout" name="slotLayout">
+          <item><widget class="QComboBox" name="slotCombo" /></item>
+          <item><widget class="QPushButton" name="addSlotButton"><property name="text"><string>Crear posición…</string></property></widget></item>
+          <item><widget class="QPushButton" name="assignButton"><property name="text"><string>Usar seleccionada</string></property></widget></item>
+          <item><widget class="QPushButton" name="clearSlotButton"><property name="text"><string>Desvincular</string></property><property name="toolTip"><string>Quita la asignación; conserva la imagen en la biblioteca.</string></property></widget></item>
+         </layout></item>
+         <item><widget class="QLabel" name="assignedLabel"><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Sin asignar</string></property></widget></item>
+        </layout></widget></item>
+        <item><widget class="QGroupBox" name="statesGroup"><property name="title"><string>Estados globales · apariencia y animación</string></property><layout class="QVBoxLayout" name="statesLayout">
+         <item><widget class="QComboBox" name="stateCombo" /></item>
+         <item><layout class="QHBoxLayout" name="stateActions">
+          <item><widget class="QPushButton" name="activateStateButton"><property name="text"><string>Activar</string></property></widget></item>
+          <item><widget class="QPushButton" name="saveStateButton"><property name="text"><string>Nuevo estado…</string></property></widget></item>
+          <item><widget class="QPushButton" name="editStateButton"><property name="text"><string>Editar…</string></property></widget></item>
+          <item><widget class="QPushButton" name="deleteStateButton"><property name="text"><string>Eliminar estado…</string></property></widget></item>
+         </layout></item>
+        </layout></widget></item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="audioTab"><attribute name="title"><string>Audio / MIDI</string></attribute>
+       <layout class="QVBoxLayout" name="audioLayout">
+        <item><widget class="QLabel" name="audioHint"><property name="text"><string>Selecciona las rutas y pulsa Aplicar. Ningún micrófono se abre al iniciar.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+        <item><layout class="QFormLayout" name="deviceForm">
+         <item row="0" column="0"><widget class="QLabel" name="micLabel"><property name="text"><string>Micrófono de conversación</string></property><property name="buddy"><cstring>micCombo</cstring></property></widget></item>
+         <item row="0" column="1"><widget class="QComboBox" name="micCombo" /></item>
+         <item row="1" column="0"><widget class="QLabel" name="micChannelLabel"><property name="text"><string>Canal del micrófono</string></property></widget></item>
+         <item row="1" column="1"><widget class="QComboBox" name="micChannelCombo" /></item>
+         <item row="2" column="0"><widget class="QLabel" name="showLabel"><property name="text"><string>Entrada de SHOW</string></property></widget></item>
+         <item row="2" column="1"><widget class="QComboBox" name="showCombo" /></item>
+         <item row="3" column="0"><widget class="QLabel" name="showChannelLabel"><property name="text"><string>Canal de SHOW</string></property></widget></item>
+         <item row="3" column="1"><widget class="QComboBox" name="showChannelCombo" /></item>
+         <item row="4" column="0"><widget class="QLabel" name="outputLabel"><property name="text"><string>Salida de voz</string></property></widget></item>
+         <item row="4" column="1"><widget class="QComboBox" name="outputCombo" /></item>
+         <item row="5" column="0"><widget class="QLabel" name="midiLabel"><property name="text"><string>Entrada MIDI</string></property></widget></item>
+         <item row="5" column="1"><widget class="QComboBox" name="midiCombo" /></item>
+         <item row="6" column="0"><widget class="QLabel" name="gainLabel"><property name="text"><string>Sensibilidad SHOW</string></property></widget></item>
+         <item row="6" column="1"><widget class="QDoubleSpinBox" name="gainSpin"><property name="minimum"><double>0.100000</double></property><property name="maximum"><double>20.000000</double></property><property name="singleStep"><double>0.100000</double></property><property name="value"><double>1.000000</double></property></widget></item>
+        </layout></item>
+        <item><layout class="QHBoxLayout" name="deviceActions">
+         <item><widget class="QPushButton" name="refreshDevicesButton"><property name="text"><string>Actualizar dispositivos</string></property></widget></item>
+         <item><widget class="QPushButton" name="applyAudioButton"><property name="text"><string>Aplicar audio / MIDI</string></property></widget></item>
+        </layout></item>
+        <item><layout class="QHBoxLayout" name="testActions">
+         <item><widget class="QPushButton" name="testMicButton"><property name="text"><string>Probar micrófono</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+         <item><widget class="QPushButton" name="testOutputButton"><property name="text"><string>Probar salida</string></property></widget></item>
+        </layout></item>
+        <item><widget class="QProgressBar" name="vuMeter"><property name="value"><number>0</number></property><property name="format"><string>Nivel de entrada %p%</string></property></widget></item>
+        <item><widget class="QGroupBox" name="midiGroup"><property name="title"><string>Asignaciones MIDI</string></property><layout class="QVBoxLayout" name="midiLayout">
+         <item><widget class="QComboBox" name="midiActionCombo" /></item>
+         <item><layout class="QHBoxLayout" name="midiLearnActions">
+          <item><widget class="QComboBox" name="midiBehaviorCombo" /></item>
+          <item><widget class="QPushButton" name="learnMidiButton"><property name="text"><string>Aprender control</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+          <item><widget class="QPushButton" name="removeMidiButton"><property name="text"><string>Quitar</string></property></widget></item>
+         </layout></item>
+         <item><widget class="QLabel" name="midiMappingLabel"><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Selecciona una acción para ver su control.</string></property></widget></item>
+        </layout></widget></item>
+        <item><spacer name="audioSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="conversationTab"><attribute name="title"><string>Conversación</string></attribute>
+       <layout class="QVBoxLayout" name="conversationLayout">
+        <item><widget class="QLabel" name="conversationHint"><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Gemini Live: voz progresiva. Conecta y mantén Hablar; suelta para enviar.</string></property></widget></item>
+        <item><layout class="QFormLayout" name="providerForm">
+         <item row="0" column="0"><widget class="QLabel" name="providerLabel"><property name="text"><string>Proveedor</string></property></widget></item>
+         <item row="0" column="1"><widget class="QComboBox" name="providerCombo" /></item>
+         <item row="1" column="0"><widget class="QLabel" name="geminiKeyLabel"><property name="text"><string>Clave Google</string></property></widget></item>
+         <item row="1" column="1"><widget class="QLineEdit" name="geminiKeyEdit"><property name="echoMode"><enum>QLineEdit::Password</enum></property><property name="placeholderText"><string>Pega aquí tu clave y guarda</string></property><property name="toolTip"><string>Se guarda solo en config/gemini-private.json. No compartas ese archivo ni esta carpeta con la clave incluida.</string></property></widget></item>
+        </layout></item>
+        <item><layout class="QFormLayout" name="voiceForm">
+         <item row="0" column="0"><widget class="QLabel" name="modelLabel"><property name="text"><string>Modelo Groq</string></property></widget></item>
+         <item row="0" column="1"><widget class="QLineEdit" name="modelEdit" /></item>
+         <item row="1" column="0"><widget class="QLabel" name="voiceLabel"><property name="text"><string>Voz</string></property></widget></item>
+         <item row="1" column="1"><widget class="QLineEdit" name="voiceEdit" /></item>
+         <item row="2" column="0"><widget class="QLabel" name="rateLabel"><property name="text"><string>Velocidad (%)</string></property></widget></item>
+         <item row="2" column="1"><widget class="QSpinBox" name="rateSpin"><property name="minimum"><number>-50</number></property><property name="maximum"><number>50</number></property></widget></item>
+        </layout></item>
+        <item><widget class="QLabel" name="geminiNotice"><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Usa una clave de un proyecto Free Tier sin facturación. Cantante no puede verificar tu plan. Gemini recibe el audio y el contexto; no hay cambio automático a otro servicio.</string></property></widget></item>
+        <item><layout class="QHBoxLayout" name="geminiTestLayout">
+         <item><widget class="QPushButton" name="testGeminiButton"><property name="text"><string>Probar conexión Gemini</string></property></widget></item>
+         <item><widget class="QLabel" name="geminiStatus"><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Sin clave guardada</string></property></widget></item>
+        </layout></item>
+        <item><widget class="QLabel" name="promptLabel"><property name="text"><string>Personalidad y forma de responder</string></property></widget></item>
+        <item><widget class="QPlainTextEdit" name="promptEdit" /></item>
+        <item><widget class="QPushButton" name="saveVoiceButton"><property name="text"><string>Guardar conversación</string></property></widget></item>
+        <item><layout class="QHBoxLayout" name="pttLayout">
+         <item><widget class="QPushButton" name="talkButton"><property name="text"><string>Mantener para hablar</string></property><property name="minimumSize"><size><width>0</width><height>48</height></size></property></widget></item>
+         <item><widget class="QPushButton" name="stopTalkButton"><property name="text"><string>Interrumpir</string></property></widget></item>
+        </layout></item>
+        <item><layout class="QHBoxLayout" name="textLayout">
+         <item><widget class="QLineEdit" name="messageEdit"><property name="placeholderText"><string>O escribe una frase para probar…</string></property></widget></item>
+         <item><widget class="QPushButton" name="sendButton"><property name="text"><string>Enviar</string></property></widget></item>
+        </layout></item>
+       </layout>
+      </widget>
+     </widget></item>
+     <item><layout class="QVBoxLayout" name="previewColumn">
+      <item><widget class="QLabel" name="previewTitle"><property name="text"><string>VISTA DEL ESCENARIO</string></property></widget></item>
+      <item><widget class="QWidget" name="previewHost"><property name="minimumSize"><size><width>360</width><height>210</height></size></property><layout class="QVBoxLayout" name="previewLayout"><property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property></layout></widget></item>
+      <item><layout class="QHBoxLayout" name="modeLayout">
+       <item><widget class="QComboBox" name="modeCombo" /></item>
+       <item><widget class="QPushButton" name="releaseButton"><property name="text"><string>Liberar controles</string></property></widget></item>
+      </layout></item>
+      <item><layout class="QFormLayout" name="previewForm">
+       <item row="2" column="0"><widget class="QLabel" name="liveStateLabel"><property name="text"><string>Estado global</string></property></widget></item>
+       <item row="2" column="1"><widget class="QComboBox" name="liveStateCombo"><property name="toolTip"><string>Cambiar el estado visual no interrumpe la conversación ni el audio.</string></property></widget></item>
+       <item row="0" column="0"><widget class="QLabel" name="eyePreviewLabel"><property name="text"><string>Ojos</string></property></widget></item>
+       <item row="0" column="1"><widget class="QComboBox" name="eyePreviewCombo" /></item>
+       <item row="1" column="0"><widget class="QLabel" name="mouthPreviewLabel"><property name="text"><string>Boca</string></property></widget></item>
+       <item row="1" column="1"><widget class="QComboBox" name="mouthPreviewCombo" /></item>
+      </layout></item>
+      <item><widget class="QLabel" name="runtimeLabel"><property name="text"><string>LISTO</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+      <item><widget class="QLabel" name="stateLabel"><property name="text"><string>Estado: automático</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+      <item><widget class="QWidget" name="recoveryGroup"><layout class="QVBoxLayout" name="recoveryLayout">
+       <property name="leftMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property>
+       <item><widget class="QLabel" name="recoveryLabel"><property name="text"><string>Intervención conservada · las siguientes están en espera.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+       <item><layout class="QHBoxLayout" name="recoveryActions">
+        <item><widget class="QPushButton" name="retryTurnButton"><property name="text"><string>Reintentar</string></property><property name="toolTip"><string>Reenvía el turno fallido; puede consumir cuota. Si solo falló la salida, reutiliza el audio recibido.</string></property></widget></item>
+        <item><widget class="QPushButton" name="discardTurnButton"><property name="text"><string>Descartar y continuar</string></property></widget></item>
+       </layout></item>
+      </layout></widget></item>
+      <item><widget class="QLabel" name="logLabel"><property name="text"><string>ACTIVIDAD Y DIAGNÓSTICO</string></property></widget></item>
+      <item><widget class="QPlainTextEdit" name="logEdit"><property name="readOnly"><bool>true</bool></property><property name="placeholderText"><string>Aquí aparecerán los resultados y los errores completos.</string></property></widget></item>
+     </layout></item>
+    </layout></item>
+    <item><widget class="QLabel" name="footerLabel"><property name="text"><string>Laboratorio integrado · Espacio: hablar · F11: pantalla completa · Escape: volver</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   </layout>
+  </widget>
+ </widget>
+ <resources />
+ <connections />
+</ui>

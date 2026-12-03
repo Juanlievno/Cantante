@@ -1,0 +1,121 @@
+{
+  "mappings": [
+    {
+      "action": "set_mode_face",
+      "behavior": "momentary",
+      "message": {
+        "port": "FootCtrlPlus",
+        "type": "program",
+        "channel": 15,
+        "number": 0,
+        "value": 127
+      },
+      "release_message": null,
+      "match_value": false
+    },
+    {
+      "action": "eyes_left",
+      "behavior": "momentary",
+      "message": {
+        "port": "FootCtrlPlus",
+        "type": "note",
+        "channel": 15,
+        "number": 38,
+        "value": 127
+      },
+      "release_message": null,
+      "match_value": false
+    },
+    {
+      "action": "eyes_right",
+      "behavior": "momentary",
+      "message": {
+        "port": "FootCtrlPlus",
+        "type": "note",
+        "channel": 15,
+        "number": 39,
+        "value": 127
+      },
+      "release_message": null,
+      "match_value": false
+    },
+    {
+      "action": "mouth_closed",
+      "behavior": "momentary",
+      "message": {
+        "port": "FootCtrlPlus",
+        "type": "note",
+        "channel": 15,
+        "number": 41,
+        "value": 127
+      },
+      "release_message": null,
+      "match_value": false
+    },
+    {
+      "action": "mouth_open_1",
+      "behavior": "momentary",
+      "message": {
+        "port": "FootCtrlPlus",
+        "type": "note",
+        "channel": 15,
+        "number": 42,
+        "value": 127
+      },
+      "release_message": null,
+      "match_value": false
+    },
+    {
+      "action": "mouth_open_full",
+      "behavior": "momentary",
+      "message": {
+        "port": "FootCtrlPlus",
+        "type": "note",
+        "channel": 15,
+        "number": 43,
+        "value": 127
+      },
+      "release_message": null,
+      "match_value": false
+    },
+    {
+      "action": "mouth_asset:mouths.6ba7efb9eb29",
+      "behavior": "momentary",
+      "message": {
+        "port": "FootCtrlPlus",
+        "type": "note",
+        "channel": 0,
+        "number": 72,
+        "value": 127
+      },
+      "release_message": null,
+      "match_value": false
+    },
+    {
+      "action": "eyes_closed",
+      "behavior": "momentary",
+      "message": {
+        "port": "FootCtrlPlus",
+        "type": "note",
+        "channel": 0,
+        "number": 74,
+        "value": 127
+      },
+      "release_message": null,
+      "match_value": false
+    },
+    {
+      "action": "conversation_push_to_talk",
+      "behavior": "momentary",
+      "message": {
+        "port": "FootCtrlPlus",
+        "type": "note",
+        "channel": 15,
+        "number": 120,
+        "value": 127
+      },
+      "release_message": null,
+      "match_value": false
+    }
+  ]
+}

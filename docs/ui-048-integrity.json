@@ -1,0 +1,22 @@
+{
+  "source_unchanged": true,
+  "changed_existing_app_files": [
+    "app/cantante/__main__.py",
+    "app/cantante/desktop/control.ui",
+    "app/cantante/desktop/conversation_panel.py",
+    "app/cantante/desktop/daily_panel.py",
+    "app/cantante/desktop/lab_panel.py",
+    "app/cantante/desktop/window.py"
+  ],
+  "new_presentation": "app/cantante/desktop/presentation.py",
+  "engine_sources_unchanged": true,
+  "preexisting_user_data_differences_preserved": [
+    "characters/cantante/character.json",
+    "config/user-settings.json"
+  ],
+  "user_data_times_precede_first_ui_test": true,
+  "regression_tests": 64,
+  "regression_exit": 0,
+  "final_focused_tests": 8,
+  "final_exit": 0
+}

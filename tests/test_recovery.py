@@ -1,0 +1,2 @@
+from tools.test_recovery import RecoveryTests
+from tools.test_transcript_completion import TranscriptTests

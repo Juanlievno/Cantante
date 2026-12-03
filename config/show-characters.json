@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "active_id": "show-default",
+  "profiles": {
+    "show-default": {
+      "id": "show-default",
+      "name": "CANTANTE · SHOW",
+      "base_asset": "base.default",
+      "background_asset": null,
+      "eyes": {
+        "center": "eyes.71e6f2f7fe31",
+        "left": "eyes.6daea187567f",
+        "right": "eyes.fd1120d7ae8e",
+        "closed": "eyes.e41de0fcf6f7"
+      },
+      "mouths": {
+        "base": "mouths.mouthopen",
+        "open": "mouths.eb748c47c98a",
+        "closed": "mouths.mouthalone"
+      },
+      "show_levels": [
+        "closed"
+      ],
+      "states": {},
+      "default_state": null
+    }
+  }
+}

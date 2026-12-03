@@ -1,0 +1,10 @@
+{
+  "source_unchanged": true,
+  "changed_app_files": [
+    "app/cantante/__main__.py",
+    "app/cantante/desktop/control.ui",
+    "app/cantante/desktop/window.py"
+  ],
+  "focused_tests": 6,
+  "test_exit_code": 0
+}

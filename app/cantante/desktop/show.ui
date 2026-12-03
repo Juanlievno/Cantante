@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ShowEditor</class>
+ <widget class="QWidget" name="showTab">
+  <layout class="QVBoxLayout" name="showEditorLayout">
+   <item><widget class="QLabel" name="showHint"><property name="text"><string>SHOW recibe audio o MIDI. El estado global de Biblioteca tiene prioridad. Estas apariencias anteriores se usan cuando no hay un estado global activo.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><widget class="QLabel" name="showRouteLabel"><property name="text"><string>Entrada SHOW pendiente de activar</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><widget class="QProgressBar" name="showLevelMeter"><property name="format"><string>Entrada SHOW · %p%</string></property><property name="value"><number>0</number></property></widget></item>
+   <item><widget class="QLabel" name="showGlobalHint"><property name="text"><string>Selecciona el estado global junto al escenario. Sus rangos de volumen deciden qué boca se muestra. Configura las notas y canales en Audio / MIDI.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><widget class="QPushButton" name="showLegacyButton"><property name="text"><string>Mostrar apariencias anteriores (sin estado global)</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+   <item><widget class="QGroupBox" name="showLegacyGroup"><property name="title"><string>Apariencias anteriores · solo sin estado global</string></property><property name="visible"><bool>false</bool></property><layout class="QVBoxLayout" name="showLegacyLayout">
+   <item><widget class="QComboBox" name="showCharacterCombo"/></item>
+   <item><layout class="QHBoxLayout" name="showCharacterActions">
+    <item><widget class="QPushButton" name="showNewButton"><property name="text"><string>Nuevo desde este…</string></property></widget></item>
+    <item><widget class="QPushButton" name="showRenameButton"><property name="text"><string>Renombrar…</string></property></widget></item>
+    <item><widget class="QPushButton" name="showRemoveCharacterButton"><property name="text"><string>Eliminar personaje…</string></property></widget></item>
+   </layout></item>
+   <item><layout class="QHBoxLayout" name="showFilters">
+    <item><widget class="QComboBox" name="showCategoryCombo"/></item>
+    <item><widget class="QLineEdit" name="showSearchEdit"><property name="placeholderText"><string>Buscar imagen para SHOW…</string></property><property name="clearButtonEnabled"><bool>true</bool></property></widget></item>
+   </layout></item>
+   <item><widget class="QListWidget" name="showAssetList"><property name="iconSize"><size><width>96</width><height>54</height></size></property><property name="spacing"><number>5</number></property></widget></item>
+   <item><layout class="QHBoxLayout" name="showImportActions">
+    <item><widget class="QPushButton" name="showImportButton"><property name="text"><string>Importar PNG…</string></property></widget></item>
+    <item><widget class="QPushButton" name="showDeleteAssetButton"><property name="text"><string>Eliminar de biblioteca…</string></property></widget></item>
+   </layout></item>
+   <item><widget class="QGroupBox" name="showAssignmentGroup"><property name="title"><string>Capas del personaje SHOW</string></property>
+    <layout class="QVBoxLayout" name="showAssignmentLayout">
+     <item><layout class="QHBoxLayout" name="showSlotRow">
+      <item><widget class="QComboBox" name="showSlotCombo"/></item>
+      <item><widget class="QPushButton" name="showAssignButton"><property name="text"><string>Usar en SHOW</string></property></widget></item>
+      <item><widget class="QPushButton" name="showClearButton"><property name="text"><string>Quitar de esta capa</string></property></widget></item>
+     </layout></item>
+     <item><widget class="QLabel" name="showAssignedLabel"><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Sin imagen</string></property></widget></item>
+    </layout>
+   </widget></item>
+   <item><widget class="QGroupBox" name="showPreviewGroup"><property name="title"><string>Probar expresión · solo vista previa</string></property>
+    <layout class="QHBoxLayout" name="showPreviewRow">
+     <item><widget class="QComboBox" name="showEyeCombo"><property name="toolTip"><string>Ojos en la vista previa de SHOW</string></property></widget></item>
+     <item><widget class="QComboBox" name="showMouthCombo"><property name="toolTip"><string>Boca en la vista previa de SHOW</string></property></widget></item>
+    </layout>
+   </widget></item>
+   <item><widget class="QLabel" name="showPreviewHint"><property name="text"><string>La vista previa no abre audio. Al activar SHOW, se usa la entrada y el MIDI ya configurados.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   </layout></widget></item>
+   <item><spacer name="showSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>10</width><height>40</height></size></property></spacer></item>
+   <item><widget class="QPushButton" name="showActivateButton"><property name="text"><string>Activar SHOW · audio + MIDI</string></property><property name="minimumSize"><size><width>0</width><height>40</height></size></property></widget></item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
