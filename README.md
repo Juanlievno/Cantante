@@ -12,16 +12,19 @@ Volta es la marca general; Cantante el programa; Synthia el personaje.
 git clone <url-del-repositorio>
 cd Cantante-linux
 
-# 1. Dependencias del sistema (Debian/Ubuntu)
-sudo apt update
-sudo apt install -y \
+# 1. Dependencias del sistema (Debian/Ubuntu).
+#    PySide6 y numpy van desde los repositorios de la distro: las ruedas de PyPI
+#    requieren instrucciones del CPU (SSE4.2) que no todos los equipos tienen.
+su -c "apt install -y \
   python3 python3-venv python3-dev python3-pip \
   libportaudio2 libasound2 libasound2-dev espeak-ng \
   libegl1 libgl1 libglib2.0-0 libfontconfig1 libfreetype6 \
-  libxkbcommon0 libxkbcommon-x11-0 libdbus-1-3
+  libxkbcommon0 libxkbcommon-x11-0 libdbus-1-3 libxcb-cursor0 \
+  python3-pyside6.qtcore python3-pyside6.qtgui python3-pyside6.qtwidgets \
+  python3-pyside6.qtuitools python3-pyside6.qttest python3-numpy"
 
-# 2. Entorno Python propio
-python3 -m venv .venv
+# 2. Entorno Python propio que ve las librerías del sistema
+python3 -m venv --system-site-packages .venv
 .venv/bin/pip install --upgrade pip
 .venv/bin/pip install -r requirements-linux.txt
 
@@ -30,6 +33,19 @@ python3 -m venv .venv
 ```
 
 Fedora y Arch: ver `LEEME-LINUX.md` (sección de dependencias).
+
+## Equipo sin entorno gráfico (servidor, SSH)
+
+Si no hay escritorio, el lanzador crea un display virtual y publica el acceso:
+
+```bash
+su -c "apt install -y xvfb x11vnc novnc websockify"
+./Abrir_Cantante-remoto.sh
+# Cliente VNC:      <ip-del-equipo>:5900
+# Desde navegador:  http://<ip-del-equipo>:6080/vnc.html
+```
+
+Con sesión gráfica ya iniciada, `./Abrir_Cantante.sh` la usa tal cual.
 
 ## Primer uso
 

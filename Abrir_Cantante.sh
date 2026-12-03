@@ -13,7 +13,8 @@ export PYTHONDONTWRITEBYTECODE=1
 if [ ! -x ".venv/bin/python" ]; then
   echo "Falta el entorno Python propio (.venv/bin/python)."
   echo "Créalo con: python3 -m venv .venv && .venv/bin/pip install -r requirements-linux.txt"
-  read -r -p "Pulsa Enter para salir..."
+  printf '%s' "Pulsa Enter para salir..."
+  read -r _
   exit 1
 fi
 
@@ -22,6 +23,7 @@ status=$?
 if [ $status -ne 0 ]; then
   echo
   echo "Cantante terminó con código $status."
-  read -r -p "Pulsa Enter para salir..."
+  printf '%s' "Pulsa Enter para salir..."
+  read -r _
 fi
 exit $status
