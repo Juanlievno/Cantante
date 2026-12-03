@@ -39,11 +39,15 @@ Fedora y Arch: ver `LEEME-LINUX.md` (sección de dependencias).
 Si no hay escritorio, el lanzador crea un display virtual y publica el acceso:
 
 ```bash
-su -c "apt install -y xvfb x11vnc novnc websockify"
+su -c "apt install -y xvfb openbox x11vnc novnc websockify libxcb-cursor0 x11-utils"
 ./Abrir_Cantante-remoto.sh
 # Cliente VNC:      <ip-del-equipo>:5900
 # Desde navegador:  http://<ip-del-equipo>:6080/vnc.html
 ```
+
+El lanzador crea el display virtual, arranca `openbox` (sin gestor de ventanas
+la interfaz puede quedar en pantalla negra), publica VNC y noVNC, y espera a
+que el display responda antes de abrir la aplicación.
 
 Con sesión gráfica ya iniciada, `./Abrir_Cantante.sh` la usa tal cual.
 

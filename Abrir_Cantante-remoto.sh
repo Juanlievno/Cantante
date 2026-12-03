@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
-# Arranque de Cantante en equipo SIN entorno grafico (servidor, SSH).
-# Crea un display virtual con Xvfb y publica el acceso por VNC y noVNC.
-# Si ya hay una sesion grafica (DISPLAY definido), la usa tal cual.
+# Arranque de Cantante en equipo SIN entorno grafico (servidor, acceso por SSH).
+#
+# Crea un display virtual con Xvfb, le añade un gestor de ventanas mínimo
+# (openbox) —sin él, Qt no siempre muestra la ventana por VNC— y publica el
+# acceso por x11vnc y noVNC. Si ya hay una sesion grafica, la usa tal cual.
 #
 # Uso:
-#   ./Abrir_Cantante-remoto.sh              # display virtual + VNC + noVNC
-#   CANTANTE_VNC=0 ./Abrir_Cantante-remoto.sh   # solo display virtual (sin VNC)
+#   ./Abrir_Cantante-remoto.sh                  # display + openbox + VNC + navegador
+#   CANTANTE_VNC=0 ./Abrir_Cantante-remoto.sh    # sin VNC (solo display virtual)
 #
-# Requiere (Debian/Ubuntu): xvfb x11vnc novnc websockify
+# Requiere (Debian/Ubuntu): xvfb openbox x11vnc novnc websockify libxcb-cursor0
 set -u
 
 cd "$(dirname "$(readlink -f "$0")")"
@@ -20,8 +22,8 @@ RFB_PORT="${RFB_PORT:-5900}"
 NOVNC_PORT="${NOVNC_PORT:-6080}"
 RESOLUTION="${RESOLUTION:-1280x800x24}"
 START_VNC="${CANTANTE_VNC:-1}"
-
 CHILDREN=()
+
 cleanup() {
   echo "[remoto] deteniendo..."
   for pid in "${CHILDREN[@]:-}"; do
@@ -30,38 +32,69 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+# ── Display ────────────────────────────────────────────────────────────────
 if [ -n "${DISPLAY:-}" ]; then
   echo "[remoto] usando la sesion grafica existente: DISPLAY=$DISPLAY"
 else
-  if ! command -v Xvfb >/dev/null 2>&1; then
-    echo "[remoto] Falta Xvfb. Instala con:"
-    echo "        su -c \"apt install -y xvfb x11vnc novnc websockify libxcb-cursor0\""
-    printf '%s' "Pulsa Enter para salir..."
-    read -r _
-    exit 1
-  fi
+  for tool in Xvfb openbox x11vnc; do
+    if ! command -v "$tool" >/dev/null 2>&1; then
+      echo "[remoto] Falta $tool. Instala con:"
+      echo "        su -c \"apt install -y xvfb openbox x11vnc novnc websockify libxcb-cursor0\""
+      printf '%s' "Pulsa Enter para salir..."
+      read -r _
+      exit 1
+    fi
+  done
   echo "[remoto] iniciando display virtual :99 ($RESOLUTION)"
   Xvfb :99 -screen 0 "$RESOLUTION" -nolisten tcp &
   CHILDREN+=($!)
   export DISPLAY=:99
-  sleep 2
+  DISPLAY_VIRTUAL=1
+  # Esperar a que el display acepte conexiones antes de seguir.
+  ready=0
+  i=0
+  while [ $i -lt 20 ]; do
+    if xdpyinfo -display "$DISPLAY" >/dev/null 2>&1; then ready=1; break; fi
+    i=$((i + 1))
+    sleep 0.5
+  done
+  if [ "$ready" != "1" ]; then
+    echo "[remoto] El display virtual no responde. Revisa si Xvfb arranco."
+    printf '%s' "Pulsa Enter para salir..."
+    read -r _
+    exit 1
+  fi
+  echo "[remoto] display listo"
 fi
 
-if [ "$START_VNC" = "1" ]; then
-  if command -v x11vnc >/dev/null 2>&1; then
-    echo "[remoto] VNC en el puerto $RFB_PORT (sin contrasena)"
-    x11vnc -display "$DISPLAY" -forever -shared -nopw -rfbport "$RFB_PORT" &
+# ── Gestor de ventanas mínimo ──────────────────────────────────────────────
+# Sin él, Qt puede no mostrar la ventana por VNC (pantalla negra).
+if [ "${DISPLAY_VIRTUAL:-0}" = "1" ] && command -v openbox >/dev/null 2>&1; then
+  echo "[remoto] iniciando openbox (gestor de ventanas minimo)"
+  openbox &
+  CHILDREN+=($!)
+  sleep 1
+fi
+
+# ── Acceso remoto ─────────────────────────────────────────────────────────
+if [ "$START_VNC" = "1" ] && command -v x11vnc >/dev/null 2>&1; then
+  echo "[remoto] VNC en el puerto $RFB_PORT (sin contrasena)"
+  x11vnc -display "$DISPLAY" -forever -shared -nopw -rfbport "$RFB_PORT" &
+  CHILDREN+=($!)
+  sleep 1
+  if command -v websockify >/dev/null 2>&1 && [ -d /usr/share/novnc ]; then
+    echo "[remoto] Navegador: http://<ip-de-este-equipo>:$NOVNC_PORT/vnc.html"
+    websockify --web=/usr/share/novnc "$NOVNC_PORT" "localhost:$RFB_PORT" &
     CHILDREN+=($!)
-    sleep 1
-    if command -v websockify >/dev/null 2>&1 && [ -d /usr/share/novnc ]; then
-      echo "[remoto] Navegador: http://<ip-de-este-equipo>:$NOVNC_PORT/vnc.html"
-      websockify --web=/usr/share/novnc "$NOVNC_PORT" "localhost:$RFB_PORT" &
-      CHILDREN+=($!)
-    fi
-  else
-    echo "[remoto] x11vnc no instalado: solo display virtual, sin acceso remoto"
   fi
 fi
 
+# ── Aplicacion ────────────────────────────────────────────────────────────
+rm -f "$PWD/runtime/application.lock"
 echo "[remoto] iniciando Cantante..."
-exec ".venv/bin/python" -B -m cantante
+".venv/bin/python" -B -m cantante &
+APP_PID=$!
+wait "$APP_PID"
+status=$?
+echo "[remoto] Cantante termino con codigo $status"
+exit $status
