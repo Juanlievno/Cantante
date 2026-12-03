@@ -36,10 +36,10 @@ trap cleanup EXIT INT TERM
 if [ -n "${DISPLAY:-}" ]; then
   echo "[remoto] usando la sesion grafica existente: DISPLAY=$DISPLAY"
 else
-  for tool in Xvfb openbox x11vnc; do
+  for tool in Xvfb openbox x11vnc ss; do
     if ! command -v "$tool" >/dev/null 2>&1; then
       echo "[remoto] Falta $tool. Instala con:"
-      echo "        su -c \"apt install -y xvfb openbox x11vnc novnc websockify libxcb-cursor0\""
+      echo "        su -c \"apt install -y xvfb openbox x11vnc novnc websockify libxcb-cursor0 iproute2\""
       printf '%s' "Pulsa Enter para salir..."
       read -r _
       exit 1
@@ -77,15 +77,32 @@ if [ "${DISPLAY_VIRTUAL:-0}" = "1" ] && command -v openbox >/dev/null 2>&1; then
 fi
 
 # ── Acceso remoto ─────────────────────────────────────────────────────────
+# No abortar si un puerto quedó ocupado por una ejecución anterior: el VNC
+# directo sigue siendo utilizable aunque noVNC no llegue a abrirse.
+port_libre() {
+  ss -ltn 2>/dev/null | grep -q ":$1 " && return 1
+  return 0
+}
+
 if [ "$START_VNC" = "1" ] && command -v x11vnc >/dev/null 2>&1; then
-  echo "[remoto] VNC en el puerto $RFB_PORT (sin contrasena)"
-  x11vnc -display "$DISPLAY" -forever -shared -nopw -rfbport "$RFB_PORT" &
-  CHILDREN+=($!)
+  pkill -f 'websockify' 2>/dev/null || true
   sleep 1
-  if command -v websockify >/dev/null 2>&1 && [ -d /usr/share/novnc ]; then
-    echo "[remoto] Navegador: http://<ip-de-este-equipo>:$NOVNC_PORT/vnc.html"
-    websockify --web=/usr/share/novnc "$NOVNC_PORT" "localhost:$RFB_PORT" &
+  if port_libre "$RFB_PORT"; then
+    echo "[remoto] VNC en el puerto $RFB_PORT (sin contrasena)"
+    x11vnc -display "$DISPLAY" -forever -shared -nopw -rfbport "$RFB_PORT" &
     CHILDREN+=($!)
+    sleep 1
+    if command -v websockify >/dev/null 2>&1 && [ -d /usr/share/novnc ]; then
+      if port_libre "$NOVNC_PORT"; then
+        echo "[remoto] Navegador: http://<ip-de-este-equipo>:$NOVNC_PORT/vnc.html"
+        websockify --web=/usr/share/novnc "$NOVNC_PORT" "localhost:$RFB_PORT" &
+        CHILDREN+=($!)
+      else
+        echo "[remoto] puerto $NOVNC_PORT ocupado: noVNC no se inicia, usa un cliente VNC en $RFB_PORT"
+      fi
+    fi
+  else
+    echo "[remoto] puerto $RFB_PORT ocupado: no se inicia VNC. Liberalo con: pkill -f x11vnc"
   fi
 fi
 
